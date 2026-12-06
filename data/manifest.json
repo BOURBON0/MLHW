@@ -1,0 +1,61 @@
+{
+ "tokenizer": "Supra-Mini-v6-1M (vocab 4096)",
+ "tokens_per_domain_target": 300000000.0,
+ "domains": {
+  "web": {
+   "file": "web.jsonl.xz",
+   "documents": 208713,
+   "tokens": 300011671,
+   "bytes_raw": 1038208166,
+   "bytes_xz": 271115332,
+   "skipped_duplicates": 68,
+   "dataset": "FineWeb-Edu sample-10BT"
+  },
+  "synthetic": {
+   "file": "synthetic.jsonl.xz",
+   "documents": 296330,
+   "tokens": 300000502,
+   "bytes_raw": 1126024205,
+   "bytes_xz": 246583032,
+   "skipped_duplicates": 381,
+   "dataset": "Cosmopedia-v2"
+  },
+  "math": {
+   "file": "math.jsonl.xz",
+   "documents": 129082,
+   "tokens": 300003294,
+   "bytes_raw": 774077711,
+   "bytes_xz": 174794284,
+   "skipped_duplicates": 0,
+   "dataset": "FineMath-3+"
+  },
+  "code": {
+   "file": "code.jsonl.xz",
+   "documents": 189799,
+   "tokens": 300005878,
+   "bytes_raw": 642439723,
+   "bytes_xz": 121077088,
+   "skipped_duplicates": 1,
+   "dataset": "stack-edu (Python)"
+  },
+  "wiki": {
+   "file": "wiki.jsonl.xz",
+   "documents": 139293,
+   "tokens": 300001365,
+   "bytes_raw": 865732252,
+   "bytes_xz": 156918384,
+   "skipped_duplicates": 0,
+   "dataset": "FineWiki (English Wikipedia)"
+  },
+  "stories": {
+   "file": "stories.jsonl.xz",
+   "documents": 969784,
+   "tokens": 300000179,
+   "bytes_raw": 969007228,
+   "bytes_xz": 171010108,
+   "skipped_duplicates": 106836,
+   "dataset": "TinyStories"
+  }
+ },
+ "license_note": "see the dataset cards on Hugging Face; TinyStories excludes the stories used by the SFT/RL validation and test prompts"
+}

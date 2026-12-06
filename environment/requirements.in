@@ -1,0 +1,13 @@
+# Course-tested core versions; Python 3.11
+# PyTorch's wheel includes its CUDA runtime dependencies.
+torch==2.14.0
+transformers==5.24.0
+lm-eval==0.4.13
+pyarrow
+numpy
+scipy
+matplotlib
+pandas
+pytest
+ipykernel
+accelerate>=1.1

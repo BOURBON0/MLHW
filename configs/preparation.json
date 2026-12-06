@@ -1,0 +1,12 @@
+{
+  "normalization": "NFKC and whitespace collapse",
+  "hash": "SHA256",
+  "split_salt": "MLhw-a1-split-v1:",
+  "dev_hash_modulus": 100,
+  "dev_tokens_per_domain_target": 1000000,
+  "pack_seed_by_domain": [100,101,102,103,104,105],
+  "domain_order": ["web","synthetic","math","code","wiki","stories"],
+  "near_duplicate_rule": "exact ASCII lowercase 8-gram sets: shared>=20 and eval coverage>=0.8; remove train documents",
+  "rayon_threads": 16,
+  "deterministic_torch": true
+}

@@ -1,0 +1,8 @@
+{
+  "python": "3.11.18",
+  "torch": "2.14.0+cu130",
+  "device": "NVIDIA H800",
+  "code_sha256": "d2a4b85dc66e76c6c676d00eb48b88408051395e1a7f6879f3404530eeb94382",
+  "train_size": 10000000000,
+  "val_size": 12000000
+}

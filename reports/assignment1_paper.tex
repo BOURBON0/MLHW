@@ -1,0 +1,331 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[left=0.75in,right=1in,top=1in,bottom=1in,columnsep=0.25in]{geometry}
+\usepackage{times,booktabs,graphicx,natbib,hyperref,microtype}\usepackage[english]{babel}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\title{Data Mixture Trade-offs in a 1.4M-Parameter Language Model}
+\author{Shuai Fan \\ Student ID: 2026490051}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare three training-data mixtures for a 1.41M-parameter language model with a fixed architecture and matched token budgets. Each mixture is trained with two seeds at 0.5B tokens. We then select a mixture using development data and compare it with a web/synthetic baseline at 5B tokens. The selected story-enriched mixture lowers held-out story, code, Wikipedia, and mathematics bits per character by 44.3\%, 37.3\%, 21.9\%, and 15.4\%, respectively, relative to the baseline. Web-domain BPC increases by 5.2\%. BLiMP accuracy falls from 62.09\% to 59.18\%, and arithmetic accuracy remains 0.2\%. Generated continuations still repeat phrases and lose track of meaning. The likelihood gains therefore give an incomplete picture of generation quality and reasoning in this experiment.
+\end{abstract}
+\section{Goal and Purpose}
+A small model makes it affordable to compare training-data mixtures. We use the course recipe for a roughly 1.4M-parameter language model to examine how these mixtures affect domain likelihood, grammatical discrimination, and free-running generation. The goal is to prepare a reproducible base model for later story-writing supervised fine-tuning (SFT), with a baseline for comparing performance across domains.
+
+We compare a 70/30 web/synthetic mixture (B1), an equal six-domain mixture (B2), and a story-enriched mixture (B3). Within each training budget, the architecture, tokenizer, optimization settings, and nominal token count are held fixed. We use six short runs to select a mixture on development data, then two full-budget runs to compare it with the baseline.
+
+B3 reduces held-out BPC in four domains, but increases web loss and lowers BLiMP accuracy. To assess these results beyond likelihood, we also examine failed continuations, variation across seeds, training costs, and data-integrity checks.
+
+\section{Architecture and Data}
+\subsection{Architecture and Optimization}
+We keep the reference architecture so that several mixtures and seeds can be tested on one shared GPU. A larger model would leave less time for repeated runs, and changing model size between runs would make the data comparison harder to interpret. The six layers, width 128, and supplied tokenizer are kept unchanged, both to control the comparison and to prepare a compatible base model for later SFT.
+
+The model is the supplied Llama-style decoder \citep{llama}, trained with the Supra-Mini-v6-1M reference recipe \citep{supra}. It has 1,410,688 parameters, six layers, hidden width 128, MLP width 256, four query heads, and two key/value heads. We reuse the 4,096-token tokenizer from the supplied M1 checkpoint and initialize each new model randomly. M1 model weights are not loaded. Input and output embeddings are tied, and each training sequence contains 1,024 tokens.
+
+We train with AdamW \citep{adamw}, using learning rate 6e-4, betas (0.9, 0.95), epsilon 1e-8, and weight decay 0.1. Embeddings use 0.3 times the base learning rate with no weight decay. One-dimensional parameters also receive no decay. Other settings are a 1e-4 log-partition penalty, gradient-norm clipping at 1.0, fp32 weights with bf16 autocast, and scaled dot-product attention. The learning-rate schedule has a warm-up, a constant phase, and a 1-minus-square-root decay over the final 20\% of training. For short runs, the 500-step reference warm-up is scaled to the training budget.
+
+Each update uses a microbatch of 32 sequences and eight gradient accumulation steps, consuming 262,144 tokens. Rounding to whole updates gives 499,908,608 tokens per short run (1,907 updates) and 4,999,872,512 tokens per long run (19,073 updates). Short runs use seeds 42 and 43; full-budget runs use seed 42. We enable deterministic PyTorch computation and fix the cuBLAS workspace configuration.
+
+\subsection{Mixtures and Selection}
+\begin{table}[t]\centering\small
+\caption{Token allocation as percentages of training-token exposure (rounded to two decimal places). B3 reduces each non-story domain equally relative to B2.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrr}
+\toprule
+Domain & B1 & B2 & B3\\
+\midrule
+Web & 70.00\% & 16.67\% & 14.00\%\\
+Synthetic & 30.00\% & 16.67\% & 14.00\%\\
+Math & 0.00\% & 16.67\% & 14.00\%\\
+Code & 0.00\% & 16.67\% & 14.00\%\\
+Wiki & 0.00\% & 16.67\% & 14.00\%\\
+Stories & 0.00\% & 16.67\% & 30.00\%\\
+\bottomrule\end{tabular}}
+\end{table}
+Table 1 lists the token allocations. For each candidate, we first average the internal-development BPC in each domain over the two short-run seeds. The selection score S is the mean, over the five target domains, of candidate mean BPC divided by B1 mean BPC. Synthetic-domain BPC is diagnostic only. B2 and B3 obtain S = 0.814853 and 0.810309, respectively. Their relative gap is approximately 0.56\%. We therefore select B3 because it has the lower story BPC.
+
+\subsection{Data Characteristics and Integrity}
+The course provides FineWeb-Edu, Cosmopedia-v2, FineMath-3+, Python stack-edu, FineWiki, and TinyStories, initially about 300M tokens each. Training uses the raw text. Global SHA-256 deduplication follows a fixed domain order and removes one additional exact duplicate. We also exclude training candidates whose normalized hashes match an official held-out document.
+
+The domains differ in content and form. The web data contain educational prose, while Cosmopedia supplies synthetic textbook-like explanations. Mathematics combines symbolic expressions with explanations; Python code contains programming syntax and identifiers. Wikipedia provides encyclopedic prose, and TinyStories contains narratives with a restricted vocabulary. We expected adding these domains to improve their held-out BPC, possibly at the expense of web performance as its training share fell. Increasing the story share was intended to help later story SFT.
+
+We reserve approximately 1\% of unique documents as internal-development candidates. Candidates in each domain are sorted by hash, and whole documents are selected until the total reaches approximately 1M tokens. Unselected development candidates remain excluded from training. The resulting internal-development set has 6,601 documents; the five official held-out files contain 6,280 documents. We split documents before tokenization and repetition, so a repeated document cannot enter both sets through a split at the tail of a packed stream.
+
+\begin{table}[t]\centering\small
+\caption{Post-cleaning training corpus and selected internal-development documents. Token counts include appended EOS tokens and are rounded to millions.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrr}
+\toprule
+Domain & Train docs & Train M & Dev docs\\
+\midrule
+Web & 206,553 & 297.240 & 720\\
+Synthetic & 293,426 & 297.357 & 975\\
+Math & 127,829 & 297.069 & 482\\
+Code & 187,908 & 297.209 & 659\\
+Wiki & 137,907 & 297.383 & 529\\
+Stories & 959,947 & 297.921 & 3,236\\
+\bottomrule\end{tabular}}
+\end{table}
+Table 2 summarizes the cleaned data. We scan all 1,913,580 pre-cleanup training documents for lowercase ASCII-word 8-grams shared with development or official held-out documents. Stable 64-bit rolling hashes identify candidate matches, which are then checked against the actual text n-gram sets. A document is excluded when it shares at least 20 unique 8-grams and covers at least 80\% of an evaluation document's unique 8-grams. Ten training documents meet this rule: eight mathematics documents, one code document, and one story.
+
+The final training corpus contains 1,913,570 documents and 1.78418B cached tokens.
+
+We sample training data by token share, append EOS to each document, and reshuffle document order at each repetition boundary. B1 passes through the web and synthetic caches approximately 11.8 and 5.0 times; B3 uses each non-story cache about 2.35 times and the story cache about 5.04 times. Checks for both seeds and budgets place the realized shares within 0.5 percentage points of their targets.
+
+\section{Evaluation}
+We select the mixture using only internal development data and evaluate on the official tests after fixing the selection rule and training settings. For training-time validation, we interleave equal token amounts from all six development domains into a common stream. Its cross-entropy can therefore be compared across runs. Training-time domain diagnostics use context length 1,024. We recompute all selection and official BPC results with context length 512 and bf16 inference. Domain evaluation keeps context within each document.
+
+We use BPC to compare next-token prediction across domains. It normalizes loss by predicted characters rather than vocabulary-dependent token counts. BLiMP checks grammatical preferences, and free-running samples let us inspect whether lower loss is accompanied by more usable text. The arithmetic probe checks basic calculation ability. We omit HellaSwag, ARC, and PIQA because these commonsense multiple-choice benchmarks are near chance at a few million parameters, making their scores difficult to interpret here.
+
+\[\mathrm{BPC}=\frac{\mathrm{CE}\,N_{\mathrm{pred}}}{N_{\mathrm{chars}}\ln 2}.\]
+Here CE is mean negative log-likelihood in nats per predicted token, and N\_pred and N\_chars count predicted tokens and their corresponding characters. Lower BPC is better. BLiMP is evaluated zero-shot over 67 sets of 1,000 minimal pairs \citep{blimp}. The arithmetic probe uses seed 0 and 100 items in each of five tiers: two- and three-digit addition, two-digit subtraction, one-digit multiplication, and two-digit by one-digit multiplication. It greedily generates up to six tokens and compares the first parsed integer to the answer.
+
+For qualitative inspection, we use 20 fixed, independently written prefixes, four each for web, Wikipedia, mathematics, code, and stories. Each of the two long-run models and supplied M1 produces one greedy and one sampled continuation per prefix (120 outputs total). Sampling uses temperature 0.8, top-p 0.95, seed 42, and a maximum of 200 new tokens. We compute repetition statistics for all outputs and select eight examples after inspection to illustrate their behavior.
+
+\section{Training Process}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/paper_training_loss.pdf}
+\caption{Logged training objective (cross-entropy plus the 1e-4 log-partition penalty) against consumed tokens. Each point averages the preceding 50 updates. The models train on different mixtures, so their objective values are not a direct cross-domain quality ranking.}
+\end{figure}
+Figure 2 shows validation loss on the common development stream. All recorded training and validation values are finite. The final common development cross-entropies are 3.1910 for B1 and 2.6668 for B3, and logged pre-clipping gradient norms range from approximately 0.62 to 1.84. Validation loss rises slightly at some checkpoints, but we see no divergence in the logs.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/paper_dev_curves.pdf}
+\caption{Cross-entropy on the same interleaved six-domain development stream during the two long runs. Both use context length 1,024. The final decrease coincides with the scheduled learning-rate decay.}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/paper_domain_bpc_a.pdf}
+\caption{Internal-development BPC trajectories for web, Wiki, and mathematics during the two full-budget runs. These diagnostics use context length 1,024 and bf16; main result tables use separately recomputed context-512 metrics.}
+\end{figure}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/paper_domain_bpc_b.pdf}
+\caption{Internal-development BPC trajectories for code and stories, using the same context-1,024 diagnostic protocol.}
+\end{figure}
+Training loss and common development loss decrease overall. The domain curves show lower loss for B3 in the added training domains, alongside higher web loss.
+
+\begin{table}[t]\centering\small
+\caption{End-to-end time reported by each training process. Tokens are rounded; both long runs consume 4,999,872,512 actual tokens. Peak PyTorch allocated GPU memory is approximately 4.01 GiB for every run.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrr}
+\toprule
+Mixture & 0.5B s42 & 0.5B s43 & 5B s42\\
+\midrule
+B1 & 14.5 min & 17.1 min & 97.2 min\\
+B2 & 20.2 min & 14.5 min & --\\
+B3 & 12.5 min & 8.6 min & 98.3 min\\
+\bottomrule\end{tabular}}
+\end{table}
+Table 3 lists the measured training times. The eight core runs consume 12.999197B actual tokens and take about 282.9 minutes inside the training processes. The full pipeline takes approximately 313.8 minutes, including integrity checks, development and final evaluation, generation, and plotting.
+
+Before the main runs, we fixed validation-tail leakage in repeated streams and corrected checkpoint restoration to include the complete optimizer, scheduler, and random states. We also fixed elapsed-time accounting after resumption.
+
+\begin{table}[t]\centering\small
+\caption{Measured training-only throughput. This is cumulative consumed tokens divided by timed training updates, including batch fetch, forward/backward, and optimization.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lr}
+\toprule
+Run & M tokens/s\\
+\midrule
+B1 / 0.5B / s42 & 0.603\\
+B1 / 0.5B / s43 & 0.503\\
+B2 / 0.5B / s42 & 0.426\\
+B2 / 0.5B / s43 & 0.602\\
+B3 / 0.5B / s42 & 0.691\\
+B3 / 0.5B / s43 & 1.026\\
+B1 / 5B / s42 & 0.911\\
+B3 / 5B / s42 & 0.899\\
+\bottomrule\end{tabular}}
+\end{table}
+\section{Results and Analysis}
+\subsection{Short-Run Selection and Variation}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/paper_seed_ranges.pdf}
+\caption{Internal-development BPC after 0.5B tokens. Points are two-seed means; bars span the observed minimum and maximum. All values use context length 512 and bf16.}
+\end{figure}
+\begin{table}[t]\centering\small
+\caption{Internal-development BPC: mean [minimum, maximum] across seeds 42 and 43. B3 is selected from the close overall scores using its lower story BPC.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrr}
+\toprule
+Domain & B1 & B2 & B3\\
+\midrule
+Web & 1.7581 [1.7580, 1.7582] & 1.8627 [1.8619, 1.8635] & 1.8776 [1.8664, 1.8889]\\
+Wiki & 2.0816 [2.0802, 2.0830] & 1.7379 [1.7284, 1.7474] & 1.7541 [1.7325, 1.7758]\\
+Math & 2.4216 [2.4186, 2.4245] & 2.1085 [2.0885, 2.1284] & 2.1335 [2.1024, 2.1646]\\
+Code & 3.0127 [3.0115, 3.0140] & 1.9288 [1.8973, 1.9602] & 1.9507 [1.8929, 2.0084]\\
+Stories & 1.7559 [1.7523, 1.7595] & 1.1747 [1.1737, 1.1757] & 1.0753 [1.0707, 1.0798]\\
+\bottomrule\end{tabular}}
+\end{table}
+Both six-domain mixtures have lower Wiki, mathematics, code, and story BPC than B1, with higher web BPC (Figure 5 and Table 5). B3 lowers mean story BPC by 8.46\% relative to B2, but has higher mean BPC in the other four target domains. Its code BPC varies by 0.1155 across seeds, compared with 0.0025 for B1.
+
+\subsection{Full-Budget Held-Out Performance}
+\begin{table}[t]\centering\small
+\caption{Official held-out BPC after 5B tokens. M1 is the supplied external reference; B1 and B3 are newly trained. Bold denotes the lower BPC among the two self-trained models. Delta is B3 relative to B1.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrr}
+\toprule
+Domain & M1 & B1 & B3 & Delta \%\\
+\midrule
+Web & 1.5341 & \textbf{1.5280} & 1.6074 & +5.19\\
+Wiki & 1.8047 & 1.8037 & \textbf{1.4089} & -21.89\\
+Math & 2.0505 & 2.0290 & \textbf{1.7170} & -15.38\\
+Code & 2.2703 & 2.2238 & \textbf{1.3940} & -37.31\\
+Stories & 1.4287 & 1.4258 & \textbf{0.7943} & -44.29\\
+\bottomrule\end{tabular}}
+\end{table}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/paper_domain_tradeoff.pdf}
+\caption{Relative BPC change from B1 to B3 on the official held-out sets. Negative values indicate improvement. These are matched-budget, single-seed comparisons.}
+\end{figure}
+The two mixtures tested at 5B tokens retain the pattern seen in the short runs (Table 6 and Figure 6). Relative to B1, B3 lowers story BPC by 44.29\%, code by 37.31\%, Wiki by 21.89\%, and mathematics by 15.38\%. Web BPC increases by 5.19\%. Our B1 has BPC close to the supplied M1.
+
+\begin{table}[t]\centering\small
+\caption{Discrimination and arithmetic probes. BLiMP and arithmetic are percentages. Arithmetic is unchanged despite lower domain BPC.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrr}
+\toprule
+Model & BLiMP & Arithmetic\\
+\midrule
+M1 & 62.09 & 0.2\\
+B1 & 62.09 & 0.2\\
+B3 & 59.18 & 0.2\\
+\bottomrule\end{tabular}}
+\end{table}
+B3 meets all five course BPC targets (Web <=1.640, Wiki <=1.447, Math <=1.781, Code <=1.416, Stories <=1.023), but its BLiMP score is below the 60.2\% target (Table 7). BLiMP accuracy decreases by 2.91 percentage points from B1, so B3 does not meet the complete set of reference targets. All three models score 0.2\% on the arithmetic probe. The lower domain BPC is not accompanied by better arithmetic performance in this test.
+
+\subsection{Free-Running Generation}
+The continuations make the limits of the likelihood results clearer. Given the fox-and-key story prefix, B3's greedy output keeps both the fox and the key and forms a short narrative. B1 produces off-domain or repetitive text. B3 still has the fox thank itself and repeats similar clauses. In the sampled kite continuation, the topic remains recognizable, but the character changes to Lily and the kite acts implausibly as a character. B3 better matches the story style in these examples, while still exhibiting errors in coreference and causal coherence.
+
+We also observe failures outside the story domain. A B3 Wikipedia continuation repeats the letter P, and a code continuation repeats self.\_\_init\_\_ without initializing state. A mathematics prefix about colored balls turns into a children's story. Across the three models, continuations from all four code prefixes fail Python AST parsing under both decoding settings (0/4 per model and setting).
+
+\begin{table}[t]\centering\small
+\caption{Mean repetition of generated continuations for the two self-trained models (20 prefixes per decoding setting). Word statistics omit outputs with fewer than four extracted English words.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrr}
+\toprule
+Model & Decode & Word 4g & Char 4g\\
+\midrule
+B1 & greedy & 0.808 & 0.897\\
+B1 & sample & 0.143 & 0.418\\
+B3 & greedy & 0.654 & 0.791\\
+B3 & sample & 0.134 & 0.477\\
+\bottomrule\end{tabular}}
+\end{table}
+Table 8 reports repetition, defined as one minus the number of distinct 4-grams divided by all 4-grams. We report both word and character statistics because English-word extraction can miss outputs that collapse into repeated characters. Sampling reduces repetition, but the examples still contain semantic errors. The saved continuations lack special-token stop flags, so they do not allow reliable reconstruction of EOS stopping rates or exact generated-token lengths.
+
+\subsection{Discussion and Limitations}
+One possible explanation for the trade-off is that training reallocates limited exposure and capacity toward the added domains. The design does not separate these effects: compared with B1, B3 both adds domains and reduces web/synthetic exposure. The short and long runs also use separately scaled schedules, which limits what they can tell us about scaling with training tokens.
+
+Story performance guides the close selection between B2 and B3. Repeated evaluations also differ slightly: the supplied M1 scores 62.115\% on BLiMP during preparation and 62.094\% in final evaluation, a difference of about 0.021 percentage points.
+
+\subsection{Conclusion}
+For the fixed model size and token budgets tested here, the story-enriched six-domain mixture lowers likelihood loss in four domains, with worse web modeling and grammatical discrimination. We select it as a base for later story SFT. Its suitability for instruction following and reasoning still needs evaluation. A next step is to compare SFT from B3 and B1, repeat the long runs with more seeds, and use additional controlled mixtures to separate the effects of exposure changes.
+
+\section*{AI Assistance}
+AI tools assisted with environment setup, data and training code modifications, plotting, sample inspection, language editing, and PDF formatting.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\clearpage
+\section*{Appendix A. Reproducibility Details}
+The recorded training environment uses Python 3.11.18, PyTorch 2.14.0 with CUDA 13.0, Transformers 5.24.0, tokenizers 0.23.3, and lm-eval 0.4.13. The report is accompanied by the complete environment specification, raw JSON metrics, eight training logs, data-audit summaries, and input/code hashes.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/paper_gradients.pdf}
+\caption{Logged gradient norms before clipping in the two 5B-token runs. Values above the dashed threshold are clipped before the optimizer update.}
+\end{figure}
+\begin{table}[t]\centering\small
+\caption{Additional training and evaluation settings.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lr}
+\toprule
+Setting & Value\\
+\midrule
+Sequence length & Training 1,024; main BPC 512\\
+Attention & SDPA; Q heads 4 / KV heads 2\\
+AdamW epsilon & 1e-8\\
+Embedding LR & 0.3 x base LR\\
+Logging & Every 50 updates\\
+Common dev loss & Every 200 updates\\
+Domain diagnostics & Every 1,000 updates and final\\
+Checkpoints & Every 1,000 updates and final\\
+Validation cap & 2,048 packed chunks\\
+Data split salt & MLhw-a1-split-v1:\\
+Generation & Greedy; or T=0.8, top-p=0.95\\
+Generation seed/cap & 42 / 200 new tokens\\
+\bottomrule\end{tabular}}
+\end{table}
+Table 9 gives additional settings. B1 allocates 3.5B packed tokens to web data and 1.5B to synthetic data. B3 allocates approximately 0.7B tokens to each non-story domain and 1.5B to stories. We check the consumed shares separately for seeds 42 and 43 at both budgets. Training documents are shuffled within repetition cycles, and development documents remain excluded. Before cleanup, the audit finds 158,083 document pairs sharing at least 20 unique 8-grams; ten meet the 80\% coverage removal rule.
+
+\section*{Appendix B. Complete Short-Run Test Results}
+Tables 10-12 report official-test results measured after fixing the selected mixture; these results did not affect selection. Each seed column corresponds to an independently initialized short run at 499,908,608 tokens. Domain rows give BPC, while BLiMP and arithmetic are reported as percentages.
+
+\begin{table}[t]\centering\small
+\caption{B1: two short-run seeds on official tests.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrr}
+\toprule
+Metric & Seed 42 & Seed 43\\
+\midrule
+Web & 1.7684 & 1.7681\\
+Wiki & 2.3115 & 2.3232\\
+Math & 2.5159 & 2.5228\\
+Code & 3.0370 & 3.0358\\
+Stories & 1.7460 & 1.7564\\
+BLiMP & 60.30 & 59.66\\
+Arithmetic & 0.6 & 0.2\\
+\bottomrule\end{tabular}}
+\end{table}
+\begin{table}[t]\centering\small
+\caption{B2: two short-run seeds on official tests.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrr}
+\toprule
+Metric & Seed 42 & Seed 43\\
+\midrule
+Web & 1.8770 & 1.8768\\
+Wiki & 1.7655 & 1.7920\\
+Math & 2.1262 & 2.1642\\
+Code & 1.9039 & 1.9671\\
+Stories & 1.1558 & 1.1536\\
+BLiMP & 57.76 & 57.29\\
+Arithmetic & 0.2 & 0.0\\
+\bottomrule\end{tabular}}
+\end{table}
+\begin{table}[t]\centering\small
+\caption{B3: two short-run seeds on official tests.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrr}
+\toprule
+Metric & Seed 42 & Seed 43\\
+\midrule
+Web & 1.8816 & 1.9012\\
+Wiki & 1.7884 & 1.8246\\
+Math & 2.1377 & 2.1990\\
+Code & 1.8984 & 2.0143\\
+Stories & 1.0397 & 1.0597\\
+BLiMP & 57.58 & 56.65\\
+Arithmetic & 0.2 & 0.0\\
+\bottomrule\end{tabular}}
+\end{table}
+\section*{Appendix C. Representative Continuations}
+The excerpts below are copied verbatim from saved outputs, with line breaks normalized for typesetting. The accompanying CSV and original JSONL files contain the full prefixes, continuations, decoding settings, and annotations.
+
+\subsection*{B1 / web / greedy}
+Prefix: Learning a new skill takes practice because
+
+\begin{quote}\small it is not a good idea to be a good idea. - A good idea is to be a good idea. - A good idea is to be a good idea. - A good idea is to be a good idea. - A good idea is to be a good idea. - A good idea is to be a good idea. - A good\end{quote}
+The output repeats the same phrase without adding information.
+
+\subsection*{B3 / stories / greedy}
+Prefix: Once upon a time, a small fox found a blue key.
+
+\begin{quote}\small The fox was very happy and thanked the fox. The fox was so happy and thanked the fox. The fox was so happy that he had found a new blue key. He was so proud of himself for being so kind and generous. The fox was so happy that he\end{quote}
+The fox and key remain in the story, but the fox thanks itself and similar clauses recur.
+
+\subsection*{B3 / stories / sample}
+Prefix: Mia wanted to help her friend fix a broken kite.
+
+\begin{quote}\small She felt brave and excited. Suddenly, the kite was coming. The wind blew and the wind started to blow. The kite was so sad and didn't know what to do. But then, the kite felt sad. Then, the kite came back from home. It saw the \end{quote}
+The continuation stays on the kite topic, but character references and the sequence of events become inconsistent.
+
+\subsection*{B3 / code / greedy}
+Prefix: class Counter:
+ def \_\_init\_\_(self):
+
+
+\begin{quote}\small self.\_\_init\_\_() self.\_\_init\_\_() self.\_\_init\_\_() self.\_\_init\_\_() self.\_\_init\_\_() self.\_\_init\_\_() self.\_\_init\_\_() self.\_\_init\_\_() se\end{quote}
+The output repeats constructor calls without initializing the counter's state.
+
+\end{document}

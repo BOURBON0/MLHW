@@ -1,0 +1,66 @@
+﻿model,domain,prefix_id,mode,prefix,text,review
+B1_long_s42,web,0,greedy,Learning a new skill takes practice because," it is not a good idea to be a good idea.
+- A good idea is to be a good idea.
+- A good idea is to be a good idea.
+- A good idea is to be a good idea.
+- A good idea is to be a good idea.
+- A good idea is to be a good idea.
+- A good idea is to be a good idea.
+- A good idea is to be a good idea.
+- A good idea is to be a good idea.
+- A good idea is to be a good idea.
+- A good idea is to be a good idea.
+- A good idea is to be a good idea.
+- A good idea is to be a good idea.
+- A good idea is to be a good idea.
+- A good idea is to be a good idea.
+- A good idea is to be a good idea.
+- A good idea is to be",Failure: repetitive good-idea clauses without informative continuation.
+B1_long_s42,stories,0,sample,"Once upon a time, a small fox found a blue key.","
+Loading the nuances of the mandalo and the mandalo is one of the most important aspects of the mandalaids. The mandalo was a chicken bottle. The mandalo has been a great deal of the chickens, or a vigorous corn and mandalos, which can be seen between the pantheon and the upper vinegar.
+Enginee can be seen in the mandalaids of the mandalaids, but the mandalaids are considered to be a major character of the mandalaids.
+As the mandalaids, the mandalaids were dropped from the lake of the mandalaid, the mandalaid. Both miniature and wortal were a fifty-tra",Failure: invented words and off-domain drift instead of the fox-and-key narrative.
+B3_long_s42,stories,0,greedy,"Once upon a time, a small fox found a blue key."," The fox was very happy and thanked the fox. The fox was so happy and thanked the fox.
+
+The fox was so happy that he had found a new blue key. He was so proud of himself for being so kind and generous. The fox was so happy that he had found a new blue key.",Relative improvement: retains fox and blue key; self-thanking and repeated clauses remain.
+B3_long_s42,stories,1,sample,Mia wanted to help her friend fix a broken kite.," She felt brave and excited.
+
+Suddenly, the kite was coming. The wind blew and the wind started to blow. The kite was so sad and didn't know what to do. But then, the kite felt sad.
+
+Then, the kite came back from home. It saw the kite and smiled. It looked fun and Lily couldn't believe it. She had an idea. She put the kite in her pocket and the kite in her pocket.
+
+The kite looked at the kite. It was so beautiful and bright! The kite felt so happy!","Partial topic retention, but the character changes to Lily; kite agency and repeated pocket clauses weaken coherence."
+B3_long_s42,stories,3,sample,Tom planted a tiny seed beside his house.," ""Look at my stomach,"" said Ben. ""It's too big for you.""
+
+Lily gave him a hug. She said, ""I love you, Ben. You are my bottle. You are my best friend.""
+
+Ben said, ""You're my new friend."" They played with him and had fun. But then, he had an idea. He picked up his stomach with a dress. He said, ""I'm sorry, Lily. I forgot you were my friend. I had a new stomach with my lazy gift. It's my favorite coin.""
+
+Lily said, ""I love you, Ben. But you have to be patient and listen to me.""
+
+Ben said, ""I will not be patient. I promise. I will be patient and listen to you. And",Failure: seed/house context drifts to stomach/bottle/coin.
+B3_long_s42,wiki,2,greedy,Photosynthesis is the process by which, the SPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP,"Failure: character-level P repetition, which English-word statistics may miss."
+B3_long_s42,code,3,greedy,"class Counter:
+    def __init__(self):
+        ","    self.__init__()
+            self.__init__()
+            self.__init__()
+            self.__init__()
+            self.__init__()
+            self.__init__()
+            self.__init__()
+            self.__init__()
+            self.__init__()
+            self.__init__()
+            self.__init__()
+            self.__init__()
+            self.__init__()
+            self.__init__()
+            self.__init__()
+            self.__init__()
+            self.__init__(",Failure: repeated self.__init__ calls do not implement state initialization.
+B3_long_s42,math,1,greedy,"If a box contains three red balls and two blue balls,"," and a boy.
+
+They are a little bit of the balls, and they are very small. They are very small and strong. They are very small and strong.
+
+They are very happy. They are happy. They are friends.",Failure: a colored-balls mathematics prefix turns into a children's story.

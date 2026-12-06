@@ -1,0 +1,330 @@
+{
+  "definition": "ASCII lowercase word 8-grams; stable 64-bit rolling hash, candidates require text confirmation",
+  "all_pairs": 261379007,
+  "pairs_20plus": 158083,
+  "coverage_50plus": 343,
+  "coverage_80plus": 10,
+  "top": [
+    {
+      "train": "stories/454035",
+      "eval": "official/stories/1083",
+      "shared": 113,
+      "eval_grams": 113,
+      "train_grams": 113,
+      "eval_coverage": 1.0
+    },
+    {
+      "train": "code/130502",
+      "eval": "dev/math/181",
+      "shared": 212,
+      "eval_grams": 227,
+      "train_grams": 267,
+      "eval_coverage": 0.933920704845815
+    },
+    {
+      "train": "math/6394",
+      "eval": "dev/math/357",
+      "shared": 471,
+      "eval_grams": 551,
+      "train_grams": 851,
+      "eval_coverage": 0.8548094373865699
+    },
+    {
+      "train": "math/3470",
+      "eval": "dev/math/201",
+      "shared": 2438,
+      "eval_grams": 2858,
+      "train_grams": 3631,
+      "eval_coverage": 0.8530440867739678
+    },
+    {
+      "train": "math/77062",
+      "eval": "dev/math/201",
+      "shared": 2434,
+      "eval_grams": 2858,
+      "train_grams": 2737,
+      "eval_coverage": 0.8516445066480056
+    },
+    {
+      "train": "math/5637",
+      "eval": "dev/math/201",
+      "shared": 2419,
+      "eval_grams": 2858,
+      "train_grams": 4335,
+      "eval_coverage": 0.8463960811756474
+    },
+    {
+      "train": "math/3497",
+      "eval": "dev/math/144",
+      "shared": 312,
+      "eval_grams": 370,
+      "train_grams": 351,
+      "eval_coverage": 0.8432432432432433
+    },
+    {
+      "train": "math/6599",
+      "eval": "dev/math/61",
+      "shared": 397,
+      "eval_grams": 478,
+      "train_grams": 500,
+      "eval_coverage": 0.8305439330543933
+    },
+    {
+      "train": "math/13396",
+      "eval": "dev/math/364",
+      "shared": 356,
+      "eval_grams": 439,
+      "train_grams": 408,
+      "eval_coverage": 0.8109339407744874
+    },
+    {
+      "train": "math/125264",
+      "eval": "dev/math/78",
+      "shared": 1164,
+      "eval_grams": 1439,
+      "train_grams": 1445,
+      "eval_coverage": 0.8088950660180682
+    },
+    {
+      "train": "math/47957",
+      "eval": "dev/math/324",
+      "shared": 1316,
+      "eval_grams": 1680,
+      "train_grams": 1662,
+      "eval_coverage": 0.7833333333333333
+    },
+    {
+      "train": "wiki/7305",
+      "eval": "dev/wiki/235",
+      "shared": 444,
+      "eval_grams": 596,
+      "train_grams": 657,
+      "eval_coverage": 0.7449664429530202
+    },
+    {
+      "train": "wiki/39202",
+      "eval": "dev/wiki/235",
+      "shared": 442,
+      "eval_grams": 596,
+      "train_grams": 590,
+      "eval_coverage": 0.7416107382550335
+    },
+    {
+      "train": "synthetic/264793",
+      "eval": "dev/synthetic/504",
+      "shared": 384,
+      "eval_grams": 529,
+      "train_grams": 514,
+      "eval_coverage": 0.725897920604915
+    },
+    {
+      "train": "math/96380",
+      "eval": "dev/math/282",
+      "shared": 231,
+      "eval_grams": 322,
+      "train_grams": 323,
+      "eval_coverage": 0.717391304347826
+    },
+    {
+      "train": "wiki/32845",
+      "eval": "dev/wiki/235",
+      "shared": 417,
+      "eval_grams": 596,
+      "train_grams": 600,
+      "eval_coverage": 0.6996644295302014
+    },
+    {
+      "train": "wiki/36498",
+      "eval": "dev/wiki/235",
+      "shared": 417,
+      "eval_grams": 596,
+      "train_grams": 591,
+      "eval_coverage": 0.6996644295302014
+    },
+    {
+      "train": "math/76186",
+      "eval": "dev/math/341",
+      "shared": 481,
+      "eval_grams": 693,
+      "train_grams": 636,
+      "eval_coverage": 0.6940836940836941
+    },
+    {
+      "train": "wiki/40479",
+      "eval": "dev/wiki/235",
+      "shared": 411,
+      "eval_grams": 596,
+      "train_grams": 709,
+      "eval_coverage": 0.6895973154362416
+    },
+    {
+      "train": "math/61309",
+      "eval": "dev/math/441",
+      "shared": 1044,
+      "eval_grams": 1544,
+      "train_grams": 1587,
+      "eval_coverage": 0.6761658031088082
+    },
+    {
+      "train": "math/11886",
+      "eval": "dev/math/157",
+      "shared": 225,
+      "eval_grams": 339,
+      "train_grams": 435,
+      "eval_coverage": 0.6637168141592921
+    },
+    {
+      "train": "math/8767",
+      "eval": "dev/math/78",
+      "shared": 924,
+      "eval_grams": 1439,
+      "train_grams": 1396,
+      "eval_coverage": 0.6421125781792911
+    },
+    {
+      "train": "math/14825",
+      "eval": "dev/math/78",
+      "shared": 922,
+      "eval_grams": 1439,
+      "train_grams": 1396,
+      "eval_coverage": 0.640722724113968
+    },
+    {
+      "train": "math/90450",
+      "eval": "dev/math/282",
+      "shared": 204,
+      "eval_grams": 322,
+      "train_grams": 296,
+      "eval_coverage": 0.6335403726708074
+    },
+    {
+      "train": "math/11094",
+      "eval": "dev/math/79",
+      "shared": 821,
+      "eval_grams": 1298,
+      "train_grams": 1475,
+      "eval_coverage": 0.6325115562403698
+    },
+    {
+      "train": "math/44448",
+      "eval": "dev/math/421",
+      "shared": 979,
+      "eval_grams": 1551,
+      "train_grams": 6514,
+      "eval_coverage": 0.6312056737588653
+    },
+    {
+      "train": "math/10744",
+      "eval": "dev/math/79",
+      "shared": 818,
+      "eval_grams": 1298,
+      "train_grams": 952,
+      "eval_coverage": 0.6302003081664098
+    },
+    {
+      "train": "math/18188",
+      "eval": "dev/math/79",
+      "shared": 818,
+      "eval_grams": 1298,
+      "train_grams": 1164,
+      "eval_coverage": 0.6302003081664098
+    },
+    {
+      "train": "math/20885",
+      "eval": "dev/math/79",
+      "shared": 818,
+      "eval_grams": 1298,
+      "train_grams": 1581,
+      "eval_coverage": 0.6302003081664098
+    },
+    {
+      "train": "math/22267",
+      "eval": "dev/math/79",
+      "shared": 818,
+      "eval_grams": 1298,
+      "train_grams": 1787,
+      "eval_coverage": 0.6302003081664098
+    },
+    {
+      "train": "math/28567",
+      "eval": "dev/math/79",
+      "shared": 818,
+      "eval_grams": 1298,
+      "train_grams": 1896,
+      "eval_coverage": 0.6302003081664098
+    },
+    {
+      "train": "math/38668",
+      "eval": "dev/math/79",
+      "shared": 818,
+      "eval_grams": 1298,
+      "train_grams": 1763,
+      "eval_coverage": 0.6302003081664098
+    },
+    {
+      "train": "math/40400",
+      "eval": "dev/math/79",
+      "shared": 818,
+      "eval_grams": 1298,
+      "train_grams": 1293,
+      "eval_coverage": 0.6302003081664098
+    },
+    {
+      "train": "math/41297",
+      "eval": "dev/math/79",
+      "shared": 818,
+      "eval_grams": 1298,
+      "train_grams": 1673,
+      "eval_coverage": 0.6302003081664098
+    },
+    {
+      "train": "math/43678",
+      "eval": "dev/math/79",
+      "shared": 818,
+      "eval_grams": 1298,
+      "train_grams": 1757,
+      "eval_coverage": 0.6302003081664098
+    },
+    {
+      "train": "math/49310",
+      "eval": "dev/math/79",
+      "shared": 818,
+      "eval_grams": 1298,
+      "train_grams": 1253,
+      "eval_coverage": 0.6302003081664098
+    },
+    {
+      "train": "math/52251",
+      "eval": "dev/math/79",
+      "shared": 818,
+      "eval_grams": 1298,
+      "train_grams": 1787,
+      "eval_coverage": 0.6302003081664098
+    },
+    {
+      "train": "math/52301",
+      "eval": "dev/math/79",
+      "shared": 818,
+      "eval_grams": 1298,
+      "train_grams": 1225,
+      "eval_coverage": 0.6302003081664098
+    },
+    {
+      "train": "math/61195",
+      "eval": "dev/math/79",
+      "shared": 818,
+      "eval_grams": 1298,
+      "train_grams": 1355,
+      "eval_coverage": 0.6302003081664098
+    },
+    {
+      "train": "math/63736",
+      "eval": "dev/math/79",
+      "shared": 818,
+      "eval_grams": 1298,
+      "train_grams": 1757,
+      "eval_coverage": 0.6302003081664098
+    }
+  ],
+  "train_docs_with_any_ngram": 1068752
+}

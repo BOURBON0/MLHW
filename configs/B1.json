@@ -1,0 +1,22 @@
+{
+  "weights": [
+    0.7,
+    0.3,
+    0,
+    0,
+    0,
+    0
+  ],
+  "short_tokens": 500000000,
+  "long_tokens": 5000000000,
+  "seeds": [
+    42,
+    43
+  ],
+  "seed_long": 42,
+  "lr": 0.0006,
+  "micro_bs": 32,
+  "accum": 8,
+  "seq_len": 1024,
+  "init": "random"
+}

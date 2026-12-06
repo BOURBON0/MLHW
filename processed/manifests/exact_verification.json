@@ -1,0 +1,16 @@
+{
+  "train_docs": {
+    "web": 206553,
+    "synthetic": 293426,
+    "math": 127829,
+    "code": 187908,
+    "wiki": 137907,
+    "stories": 959947
+  },
+  "total_train": 1913570,
+  "dev": 6601,
+  "official": 6280,
+  "train_dev_overlap": 0,
+  "train_official_overlap": 0,
+  "dev_official_overlap": 0
+}

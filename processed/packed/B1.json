@@ -1,0 +1,74 @@
+{
+  "target": 5000000000,
+  "sha256": "09cde288876e6fe8f84a1e33b5c17471ccd19a2ee3032159ebb5b01a07e745bd",
+  "weights": {
+    "web": 0.7,
+    "synthetic": 0.3,
+    "math": 0,
+    "code": 0,
+    "wiki": 0,
+    "stories": 0
+  },
+  "actual_tokens": {
+    "web": 3499999744,
+    "synthetic": 1500000256,
+    "math": 0,
+    "code": 0,
+    "wiki": 0,
+    "stories": 0
+  },
+  "exposure_epochs": {
+    "web": 12,
+    "synthetic": 6
+  },
+  "consumed": {
+    "42": {
+      "500000000": {
+        "tokens": 499908608,
+        "shares": {
+          "web": 0.7002347437073938,
+          "synthetic": 0.2997652562926062,
+          "math": 0.0,
+          "code": 0.0,
+          "wiki": 0.0,
+          "stories": 0.0
+        }
+      },
+      "5000000000": {
+        "tokens": 4999872512,
+        "shares": {
+          "web": 0.7000000819220888,
+          "synthetic": 0.2999999180779112,
+          "math": 0.0,
+          "code": 0.0,
+          "wiki": 0.0,
+          "stories": 0.0
+        }
+      }
+    },
+    "43": {
+      "500000000": {
+        "tokens": 499908608,
+        "shares": {
+          "web": 0.7004580165180913,
+          "synthetic": 0.29954198348190875,
+          "math": 0.0,
+          "code": 0.0,
+          "wiki": 0.0,
+          "stories": 0.0
+        }
+      },
+      "5000000000": {
+        "tokens": 4999872512,
+        "shares": {
+          "web": 0.7000013107534211,
+          "synthetic": 0.2999986892465789,
+          "math": 0.0,
+          "code": 0.0,
+          "wiki": 0.0,
+          "stories": 0.0
+        }
+      }
+    }
+  }
+}

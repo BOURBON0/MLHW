@@ -1,0 +1,9 @@
+{
+  "normalization": "NFKC then whitespace collapse; original body preserved",
+  "split": "int(SHA256(MLhw-a1-split-v1:+normalized_text),16)%100 == 0",
+  "global_unique": 1933000,
+  "official_hashes": 6280,
+  "cross_split_exact": 0,
+  "documents_sha256": "c8c54a517c1a95e7db86938514c5df0130b497fee2e9039b01c06be00dc427e5",
+  "documents_sha256_before_near_cleanup": "b21e9ab4d588a9e1bb9706150aba3a78b81d59d871f9bb0f4f7fadfe3b90266b"
+}

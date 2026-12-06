@@ -1,0 +1,93 @@
+{
+  "rule": "verified ASCII 8-gram overlap >=20 and >=80% of evaluation unique 8-grams; remove train only, preserve eval",
+  "removed": {
+    "web": 0,
+    "synthetic": 0,
+    "math": 8,
+    "code": 1,
+    "wiki": 0,
+    "stories": 1
+  },
+  "evidence": [
+    {
+      "train": "math/3470",
+      "eval": "dev/math/201",
+      "shared": 2438,
+      "coverage": 0.8530440867739678,
+      "train_snippet": "• 12\n• 12\n• 9\n• 10\n• 13\n• ### Similar Content\n\n• By elect\nHi,\nok, so, we are having problems with our current mirror reflection implementation.\nAt the moment we are doing it very simple, so for the i-th frame, we calculate the reflection vectors given the viewPoint and some predefined points on the ",
+      "eval_snippet": "• 12\n• 12\n• 9\n• 10\n• 13\n• ### Similar Content\n\n• By elect\nHi,\nok, so, we are having problems with our current mirror reflection implementation.\nAt the moment we are doing it very simple, so for the i-th frame, we calculate the reflection vectors given the viewPoint and some predefined points on the "
+    },
+    {
+      "train": "math/3497",
+      "eval": "dev/math/144",
+      "shared": 312,
+      "coverage": 0.8432432432432433,
+      "train_snippet": "## Detrending Data\n\n### Introduction\n\nThe function `detrend` subtracts the mean or a best-fit line (in the least-squares sense) from your data. If your data contains several data columns, `detrend` treats each data column separately.\n\nRemoving a trend from the data enables you to focus your analysis",
+      "eval_snippet": "Accelerating the pace of engineering and science\n\n# Documentation Center\n\n• Trials\n• Product Updates\n\n## Detrending Data\n\n### Introduction\n\nThe MATLAB® function detrend subtracts the mean or a best-fit line (in the least-squares sense) from your data. If your data contains several data columns, detr"
+    },
+    {
+      "train": "math/5637",
+      "eval": "dev/math/201",
+      "shared": 2419,
+      "coverage": 0.8463960811756474,
+      "train_snippet": "• 9\n• 13\n• 9\n• 18\n• 19\n• ### Similar Content\n\n• By elect\nHi,\nok, so, we are having problems with our current mirror reflection implementation.\nAt the moment we are doing it very simple, so for the i-th frame, we calculate the reflection vectors given the viewPoint and some predefined points on the m",
+      "eval_snippet": "• 12\n• 12\n• 9\n• 10\n• 13\n• ### Similar Content\n\n• By elect\nHi,\nok, so, we are having problems with our current mirror reflection implementation.\nAt the moment we are doing it very simple, so for the i-th frame, we calculate the reflection vectors given the viewPoint and some predefined points on the "
+    },
+    {
+      "train": "math/6394",
+      "eval": "dev/math/357",
+      "shared": 471,
+      "coverage": 0.8548094373865699,
+      "train_snippet": "Shutterstock/El Nariz\n\n• Every activity has a value called a \"MET value\" which calculates the energy required for that activity.\n• Multiplying MET value by weight in kilograms tells you calories burned per hour.\n• You can look up research-backed MET values on the Compendium of Physical Activities we",
+      "eval_snippet": "### How to scientifically calculate the number of calories you burn doing any physical activity\n\nThroughout the day, everything we do burns calories, ScienceAlert reports.\nSome things – like sitting – keep us at our resting rate. Vigorous activity can burn more than 10 times as much energy.\n\nAnd whi"
+    },
+    {
+      "train": "math/6599",
+      "eval": "dev/math/61",
+      "shared": 397,
+      "coverage": 0.8305439330543933,
+      "train_snippet": "Volume Units: Fluid Dram (US)\n\n FREE Publications Industrial Laser Reinforced Plastics Chemical Engineering Machinery Lubrication Vision Systems Design Engineered Systems Control Engineering LEDs Magazine more\n Materials Design Processes Units Formulas Math\nGlossary » Units » Volume » Fluid Dram (US",
+      "eval_snippet": "Volume Units: Decaliter\n\n FREE Publications Vision Systems Design Laser Focus World Business Aviation Control Engineering Photonics Spectra Reinforced Plastics Engineered Systems Power Magazine more\n Materials Design Processes Units Formulas Math\nGlossary » Units » Volume » Decaliter\nDecaliter (dal)"
+    },
+    {
+      "train": "math/13396",
+      "eval": "dev/math/364",
+      "shared": 356,
+      "coverage": 0.8109339407744874,
+      "train_snippet": "# Standards-Aligned Resources for Your Classroom\n\nManage curriculum, personalize instruction, and detect early warnings with Kiddom\n\n### Kiddom Supports All Standards, Including G.GPE.7\n\nCommon Core Mathematics Standards\n\n### G.GPE.7\n\nUse coordinates to compute perimeters of polygons and areas of tr",
+      "eval_snippet": "# Standards-Aligned Resources for Your Classroom\n\nManage curriculum, personalize instruction, and detect early warnings with Kiddom\n\n### Kiddom Supports All Standards, Including F.TF.3\n\nCommon Core Mathematics Standards\n\n### F.TF.3\n\nUse special triangles to determine geometrically the values of sine"
+    },
+    {
+      "train": "math/77062",
+      "eval": "dev/math/201",
+      "shared": 2434,
+      "coverage": 0.8516445066480056,
+      "train_snippet": "• 12\n• 10\n• 10\n• 13\n• 10\n• ### Similar Content\n\n• By elect\nHi,\nok, so, we are having problems with our current mirror reflection implementation.\nAt the moment we are doing it very simple, so for the i-th frame, we calculate the reflection vectors given the viewPoint and some predefined points on the",
+      "eval_snippet": "• 12\n• 12\n• 9\n• 10\n• 13\n• ### Similar Content\n\n• By elect\nHi,\nok, so, we are having problems with our current mirror reflection implementation.\nAt the moment we are doing it very simple, so for the i-th frame, we calculate the reflection vectors given the viewPoint and some predefined points on the "
+    },
+    {
+      "train": "math/125264",
+      "eval": "dev/math/78",
+      "shared": 1164,
+      "coverage": 0.8088950660180682,
+      "train_snippet": "# Search by Topic\n\n#### Resources tagged with Combinatorics similar to Deep Roots:\n\nFilter by: Content type:\nAge range:\nChallenge level:\n\n### There are 39 results\n\nBroad Topics > Decision Mathematics and Combinatorics > Combinatorics\n\n### Deep Roots\n\n##### Age 14 to 16 Challenge Level:\n\nFind integer",
+      "eval_snippet": "# Search by Topic\n\n#### Resources tagged with Combinatorics similar to Fibonacci Surprises:\n\nFilter by: Content type:\nAge range:\nChallenge level:\n\n### There are 39 results\n\nBroad Topics > Decision Mathematics and Combinatorics > Combinatorics\n\n### Paving Paths\n\n##### Age 11 to 14 Challenge Level:\n\nH"
+    },
+    {
+      "train": "code/130502",
+      "eval": "dev/math/181",
+      "shared": 212,
+      "coverage": 0.933920704845815,
+      "train_snippet": "\"\"\"\r\n776 Split BST\r\n\r\nGiven a Binary Search Tree (BST) with root node root, and a target value V, split the tree into two subtrees where one subtree has nodes that are all smaller or equal to the target value, while the other subtree has all nodes that are greater than the target value.  It's not ne",
+      "eval_snippet": "## Split BST\n\n(This question has been seen in the interviews of the following companies: Facebook)\n\nGiven a Binary Search Tree (BST) with root node root, and a target value V, split the tree into two subtrees where one subtree has nodes that are all smaller or equal to the target value, while the ot"
+    },
+    {
+      "train": "stories/454035",
+      "eval": "official/stories/1083",
+      "shared": 113,
+      "coverage": 1.0,
+      "train_snippet": "Once upon a time there were two friends named Sam and Ann. Sam was very excited to learn how to spell his name.\n\nAnn said to Sam, â€œI can help you learn to spell your name. Letâ€™s start with the letter S. Repeat after me: S.â€\n\nSam was so glad that Ann was helping him. He said â€œS.â€\n\nAnn went on",
+      "eval_snippet": "Once upon a time there were two friends named Sam and Ann. Sam was very excited to learn how to spell his name.\nAnn said to Sam, “I can help you learn to spell your name. Let’s start with the letter S. Repeat after me: S.”\nSam was so glad that Ann was helping him. He said “S.”\nAnn went on, “Now A: r"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+data/*.jsonl.xz
+data/heldout/
+checkpoints/
+processed/cache/
+processed/train/
+processed/dev/
+processed/packed/*.bin
+processed/packed/*.npy
+**/trainer_state.pt
+**/checkpoint_*/

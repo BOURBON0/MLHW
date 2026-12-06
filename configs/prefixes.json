@@ -1,0 +1,41 @@
+{
+  "prefixes": {
+    "web": [
+      "Learning a new skill takes practice because",
+      "A community library can help people by",
+      "When planning a healthy daily routine,",
+      "The history of public transport shows that"
+    ],
+    "wiki": [
+      "The Moon is a natural satellite that",
+      "A river is a flowing body of water which",
+      "Photosynthesis is the process by which",
+      "In mathematics, a prime number is"
+    ],
+    "math": [
+      "To find the area of a rectangle,",
+      "If a box contains three red balls and two blue balls,",
+      "The sum of two even integers is",
+      "Suppose that x + 2 = 7. Then"
+    ],
+    "code": [
+      "def add(a, b):\n    ",
+      "def is_even(n):\n    ",
+      "for i in range(5):\n    ",
+      "class Counter:\n    def __init__(self):\n        "
+    ],
+    "stories": [
+      "Once upon a time, a small fox found a blue key.",
+      "Mia wanted to help her friend fix a broken kite.",
+      "A little bear was afraid to cross the stream.",
+      "Tom planted a tiny seed beside his house."
+    ]
+  },
+  "greedy": true,
+  "sampling": {
+    "temperature": 0.8,
+    "top_p": 0.95
+  },
+  "max_new_tokens": 200,
+  "seed": 42
+}
