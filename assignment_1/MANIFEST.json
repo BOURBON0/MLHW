@@ -7,12 +7,12 @@
       "sha256": "93d955fdedbae88a785209e61305e2c6b65c39abaa1a82ecf07a7a8dc79531ac"
     },
     "ARTIFACT_PATHS.json": {
-      "bytes": 637,
-      "sha256": "9bda0f2eb1e2f06f988900dcd6ee0f16b63a2b1af17b53740ef7b7f2d475268a"
+      "bytes": 734,
+      "sha256": "1aaa6d5f282bb9093b92f7aee8158215a103e69f90ec72e73cfca99aeb363191"
     },
     "README.md": {
-      "bytes": 4970,
-      "sha256": "b61416b787940dc636fa5168352ab15b883c0cd61b39b51250deb61f4eb3a48b"
+      "bytes": 5208,
+      "sha256": "4d518d2886678682fa7a0dd20e8481f11a1605843a6f70da8b0d50d72a8d277f"
     },
     "code/check_splits.py": {
       "bytes": 842,
@@ -31,8 +31,8 @@
       "sha256": "a72597f296d6547981f200c144a33e9ab01cf6618591905209fff3d3b4560ee4"
     },
     "code/finalize_preparation.py": {
-      "bytes": 3947,
-      "sha256": "b1e9edc61c17fc6b76e8c988700567d89bfb1e06bb3004a20e947cd422d5da06"
+      "bytes": 3937,
+      "sha256": "1a6fce109d8af5d0f6028b447cc41355c198a0e651bd65291ec5a7a64d39dc26"
     },
     "code/model.py": {
       "bytes": 14171,
@@ -403,18 +403,20 @@
       "sha256": "ec5bf4c17dee81ea66c3ef9238b9d97ae7312f515119349a0521659f8871790b"
     }
   },
-  "payload_bytes": 7602814,
+  "payload_bytes": 7603139,
   "paths": {
     "selected_model": {
       "server_checkpoint": "/25AW25/ML/a1_pretrain/runs/B3_long_s42/final",
       "server_tokenizer": "/25AW25/ML/a1_pretrain/runs/B3_long_s42/final",
       "server_config": "/25AW25/ML/a1_pretrain/runs/B3_long_s42/config.json",
       "server_log": "/25AW25/ML/a1_pretrain/runs/B3_long_s42/train_log.jsonl",
-      "repository_checkpoint": "runs/B3_long_s42/final",
-      "repository_tokenizer": "runs/B3_long_s42/final",
-      "repository_config": "runs/B3_long_s42/config.json",
-      "repository_log": "runs/B3_long_s42/train_log.jsonl"
+      "repository_checkpoint": "assignment_1/runs/B3_long_s42/final",
+      "repository_tokenizer": "assignment_1/runs/B3_long_s42/final",
+      "repository_config": "assignment_1/runs/B3_long_s42/config.json",
+      "repository_log": "assignment_1/runs/B3_long_s42/train_log.jsonl"
     },
-    "baseline_checkpoint_on_server": "/25AW25/ML/a1_pretrain/runs/B1_long_s42/final"
-  }
+    "baseline_checkpoint_on_server": "/25AW25/ML/a1_pretrain/runs/B1_long_s42/final",
+    "repository_path_base": "repository root"
+  },
+  "path_base": "assignment_1/"
 }

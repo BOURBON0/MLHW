@@ -17,7 +17,7 @@ for b in ['B1','B2','B3']:
  path=processed/f'packed/{b}.bin';meta=json.loads(path.with_suffix('.json').read_text());assert path.stat().st_size==10_000_000_000;assert sha(path)==meta['sha256'];files[str(path.relative_to(ROOT))]=meta['sha256']
 for f in [processed/'packed/dev.bin',*sorted((ROOT/'code').glob('*.py')),*sorted((ROOT/'code').glob('*.cpp')),*sorted((ROOT/'configs').glob('*.json')),*sorted((ROOT/'data/heldout').glob('*.jsonl')),*sorted((ROOT/'checkpoints/M1').glob('*')),*sorted((processed/'manifests').glob('*.json')),*sorted((processed/'packed').glob('*.json')),*sorted((processed/'packed').glob('*.npy'))]:files[str(f.relative_to(ROOT))]=sha(f)
 for name in ['environment.yml','requirements.lock.txt','requirements.in']:
- files['../environment/'+name]=sha(ROOT.parent/'environment'/name)
+ files['environment/'+name]=sha(ROOT/'environment'/name)
 subprocess.run([sys.executable,'-m','pip','check'],check=True)
 subprocess.run([sys.executable,'-m','pytest','-q',str(ROOT/'code/tests/test_preparation.py')],check=True)
 dump(p/'provenance.json',files)
