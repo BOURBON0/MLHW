@@ -4,7 +4,7 @@
 
 **Data Mixture Trade-offs in a 1.4M-Parameter Language Model**
 
-The PDF report is `reports/assignment1_paper.pdf` (7 pages). This assignment directory contains the selected B3 model in Hugging Face format, its tokenizer, the experiment code, all eight runs' configurations and structured training logs, and the measured results supporting the report.
+The PDF report is `reports/assignment1_paper.pdf` (6 pages). This assignment directory contains the selected B3 model in Hugging Face format, its tokenizer, the experiment code, all eight runs' configurations and structured training logs, and the measured results supporting the report.
 
 ## Load the submitted model
 
@@ -36,7 +36,7 @@ The loader defaults to `runs/B3_long_s42/final`, relative to `assignment_1/`, an
 - `runs/`: configurations, hardware metadata, and structured logs for six short runs and two long runs. Only the selected B3 final model is packaged.
 - `results/final_eval/`, `results/selection/`, `results/generations/`: measured metrics, selection records, and complete generated continuations.
 - `results/preparation/`, `processed/manifests/`, `processed/packed/*.json`: compact data-audit, split, cleaning, packing, and frozen-provenance records.
-- `reports/`: PDF, editable LaTeX/BibTeX, the seven vector figures referenced by LaTeX, and supporting CSV tables and sample annotations. The supplied PDF is the authoritative rendered version; compiling LaTeX separately may paginate differently.
+- `reports/`: PDF, editable LaTeX/BibTeX, the five vector figures referenced by LaTeX, and supporting CSV tables and sample annotations. The PDF uses the ICML 2025 template. To rebuild it, extract the [official style files](https://media.icml.cc/Conferences/ICML2025/Styles/icml2025.zip) into a separate directory and add that directory to both TEXINPUTS and BSTINPUTS. From `reports/`, run `latexmk -pdf assignment1_paper.tex` with a full TeX Live installation. Appendix A describes the training workspace. In this repository, use `assignment_1/` as the root for the listed paths. Only the B3 checkpoint is included.
 - `MANIFEST.json`: file sizes and SHA-256 checksums for all other files delivered in `assignment_1/`, with paths relative to that directory.
 
 The B1 baseline checkpoint remains at `/25AW25/ML/a1_pretrain/runs/B1_long_s42/final/`. Its measured results, configuration, and training log are included; its weights are not duplicated in this minimal submission.

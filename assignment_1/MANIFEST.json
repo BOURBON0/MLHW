@@ -11,8 +11,8 @@
       "sha256": "1aaa6d5f282bb9093b92f7aee8158215a103e69f90ec72e73cfca99aeb363191"
     },
     "README.md": {
-      "bytes": 5208,
-      "sha256": "4d518d2886678682fa7a0dd20e8481f11a1605843a6f70da8b0d50d72a8d277f"
+      "bytes": 5579,
+      "sha256": "a78a0f5582b5b1c8e6f7b916d7a40a0897cd1fed1010ed9388b3389a294dbe96"
     },
     "code/check_splits.py": {
       "bytes": 842,
@@ -135,44 +135,36 @@
       "sha256": "ecebc5982f1858eefd4b1a2c18cb74260abaee86c91ba9486b49cb1edd087622"
     },
     "reports/assignment1_paper.pdf": {
-      "bytes": 778833,
-      "sha256": "848bedb15eca4a80a30ef480f3843ec3bb21f404d8992b71f7d206abee6f647b"
+      "bytes": 244901,
+      "sha256": "66831cc762b15578d6dacd25b39f01d1eb4466868ca43bc12732b32f7f617e4c"
     },
     "reports/assignment1_paper.tex": {
-      "bytes": 26060,
-      "sha256": "f22918b76b7f18263a3803bc271245f048960264c545058e28e7da1a108d2eb7"
+      "bytes": 24512,
+      "sha256": "e353c921b5ec848af3b88b3010b8948366d8d7b0c0e9e0d9065371a143dfd01e"
     },
     "reports/figures/paper_dev_curves.pdf": {
       "bytes": 15032,
       "sha256": "097262c03b97317426ceb8111b24e245aae6473435d4bdd7dfef4cfd3c1e3a08"
     },
-    "reports/figures/paper_domain_bpc_a.pdf": {
-      "bytes": 15018,
-      "sha256": "52a6ffcede2bfee7c3952502310de94e1b143bf3174470ac82d7c02c58561128"
-    },
-    "reports/figures/paper_domain_bpc_b.pdf": {
-      "bytes": 13698,
-      "sha256": "1874f81e12621d5750794c26a99335eab251b52b55e9db31659d9ec0c84a0c00"
-    },
-    "reports/figures/paper_domain_tradeoff.pdf": {
-      "bytes": 19046,
-      "sha256": "df124ff1772795baae8bb4f5b615c4c485285378a3a0ad076d28156fad76e130"
+    "reports/figures/paper_domain_bpc.pdf": {
+      "bytes": 19795,
+      "sha256": "cff8a19a31c1797dc3bd22241a92db2db5ca170c4d5b218d24fbbcd700ab6681"
     },
     "reports/figures/paper_gradients.pdf": {
       "bytes": 21219,
       "sha256": "c447ac03842f321415ce3eb21409d7a098f91d3a6aabd0dc118bde6e3c16a882"
     },
-    "reports/figures/paper_seed_ranges.pdf": {
-      "bytes": 15187,
-      "sha256": "04c8bbff9ec017bd14e4adae2361aa8537129c32dd6c8cd89d912c39fdae4b0d"
+    "reports/figures/paper_seed_changes.pdf": {
+      "bytes": 21961,
+      "sha256": "b1d97bf2963ac8a0e1d1ed747459802106d8956f5a126d1ec66d4b13eb4a5cd4"
     },
     "reports/figures/paper_training_loss.pdf": {
       "bytes": 17560,
       "sha256": "104c8d0b9ca7590df2e996a7555b36d24918fee994ffedec9a2a1ca03c3a3eb4"
     },
     "reports/references.bib": {
-      "bytes": 2297,
-      "sha256": "d7fcdb26afb27a74b143af3ad6ac5b0045a65b44016c2bc0a3fcebe24374780f"
+      "bytes": 2312,
+      "sha256": "f3f09f68f4cdd86648e6af85a29cbb548a21440405c24befbf2f77704fac8a9f"
     },
     "reports/tables/all_official_results.csv": {
       "bytes": 1226,
@@ -403,7 +395,7 @@
       "sha256": "ec5bf4c17dee81ea66c3ef9238b9d97ae7312f515119349a0521659f8871790b"
     }
   },
-  "payload_bytes": 7603139,
+  "payload_bytes": 7529589,
   "paths": {
     "selected_model": {
       "server_checkpoint": "/25AW25/ML/a1_pretrain/runs/B3_long_s42/final",
