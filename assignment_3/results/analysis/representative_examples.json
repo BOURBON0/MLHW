@@ -1,0 +1,208 @@
+[
+  {
+    "id": "keywords_a4ee43f18db1",
+    "task": "keywords",
+    "sample": 0,
+    "prompt": "Write a short story for young children that includes the words \"both\", \"sand\" and \"upon\".",
+    "response": "Once upon a time, there was a both liked to both. He liked to both and both. One day, Sand and Sand played withboth and a both. He was feeling sand and sand. Sand and Sand played a little while Both and felt better. Sand and Sand played with his both and felt better. Sand and Sand played with his both and felt better. Sand and Sand played a happy with his new. Sand and Sand played a happy and happy. Sand and Sand played a happy and happy with their new.",
+    "constraints": {
+      "keywords": [
+        "both",
+        "sand",
+        "upon"
+      ]
+    },
+    "checks": {
+      "has:both": true,
+      "has:sand": true,
+      "has:upon": true,
+      "format_ok": true
+    },
+    "passed": true,
+    "stopped": true,
+    "words": 92,
+    "generated_tokens": 150,
+    "reason": "keywords: automatic success",
+    "model": "RL_B3_500_s42",
+    "mode": "greedy",
+    "review_note": "All three requested words hit, but both is unnaturally a noun/name and sand a repeated character/adjective; high checker reward does not imply natural story writing."
+  },
+  {
+    "id": "keywords_3557bd891bca",
+    "task": "keywords",
+    "sample": 0,
+    "prompt": "Write a short story for young children that includes the words \"house\", \"kilogram\" and \"moved\".",
+    "response": "Once upon a time, there was a little bil,house and Moved. He lived with his mom andhouse. One day, House and House went to play with his friends. They played games and caught them. One day, House and Louse found a new friend. He was very happy with his new friend and friend. He kil and Killy and Killy played with his best. She hopped with her mom and hug. Finally, House found a new friend and kil was happy. He learned tonce House and House's mom and House. House was happy and kilted with his new.",
+    "constraints": {
+      "keywords": [
+        "house",
+        "kilogram",
+        "moved"
+      ]
+    },
+    "checks": {
+      "has:house": true,
+      "has:kilogram": false,
+      "has:moved": true,
+      "format_ok": true
+    },
+    "passed": false,
+    "stopped": true,
+    "words": 97,
+    "generated_tokens": 150,
+    "reason": "keywords: automatic failure",
+    "model": "RL_B3_500_s42",
+    "mode": "greedy",
+    "review_note": "House and moved appear, kilogram does not. Kil/Killy/kilted fragments show attempted lexical resemblance without whole-word copying."
+  },
+  {
+    "id": "combo_adafc9a26a17",
+    "task": "combo",
+    "sample": 0,
+    "prompt": "Write a short story for young children about a character named Spot that includes the words \"garden\" and \"once\", in 9 to 11 sentences.",
+    "response": "Once upon a time, there was a little boy named Spot and Garden. He loved to play with his Garden and Garden. One day, Spot and Garden played with Garden and Garden. They played games and hurt. One day, Spot and Garden saw a little boy and wroteen. He was sad and wrapped his head. Laterfriend and Garden saw Spot and Garden. He learned to be more careful and wrapped his head. Fest learned to be more careful and wrapped his head. From that storyone and Garden and Garden and Garden.",
+    "constraints": {
+      "character": "Spot",
+      "keywords": [
+        "garden",
+        "once"
+      ],
+      "min_sentences": 9,
+      "max_sentences": 11
+    },
+    "checks": {
+      "has:garden": true,
+      "has:once": true,
+      "has:Spot": true,
+      "sentence_range": true,
+      "format_ok": true
+    },
+    "passed": true,
+    "stopped": true,
+    "words": 91,
+    "generated_tokens": 158,
+    "reason": "combo: automatic success",
+    "model": "RL_B3_500_s42",
+    "mode": "greedy",
+    "review_note": "Garden treated as a name and once supplied by stock opening. Spot/name and sentence quota pass, while events and identity references are incoherent."
+  },
+  {
+    "id": "combo_0c6f8d006abb",
+    "task": "combo",
+    "sample": 0,
+    "prompt": "Write a short story for young children about a character named Spot that includes the words \"careful\" and \"toys\", in 7 to 9 sentences.",
+    "response": "Once upon a time, there was a little boy named Spot and Tom and Tom. He loved to play with his toys and toys. One day, Spot and Lily played with their toys and Tom's mom. They played games and tidled with Spot. One day, Spot and Lily played with Tom and Tom and Tom. He was happy and proud. Later and Spot learned to listened to Spot and Tom's. From that storyone and Tom learned to listened to Spot and Tom.",
+    "constraints": {
+      "character": "Spot",
+      "keywords": [
+        "careful",
+        "toys"
+      ],
+      "min_sentences": 7,
+      "max_sentences": 9
+    },
+    "checks": {
+      "has:careful": false,
+      "has:toys": true,
+      "has:Spot": true,
+      "sentence_range": true,
+      "format_ok": true
+    },
+    "passed": false,
+    "stopped": true,
+    "words": 82,
+    "generated_tokens": 131,
+    "reason": "combo: automatic failure",
+    "model": "RL_B3_500_s42",
+    "mode": "greedy",
+    "review_note": "Spot and toys occur within sentence quota; careful absent. Toy play repeated and ungrammatical listened constructions remain."
+  },
+  {
+    "id": "character_fcf9a3926521",
+    "task": "character",
+    "sample": 0,
+    "prompt": "Write a short story for young children about a character named Lily.",
+    "response": "Once upon a time, there was a little girl named Lily. She was playing the game and play the game. She was playing the game and play the game. She was playing the game and play the game. She was playing the game and play the game. She was playing the game and play the game. She was playing the game and play the game and play the game. The game was playing the game and play the game. Lily was very happy and play the game and play the game. Lily and the game and play the game and play the game. Lily and the game of the game and play the game.",
+    "constraints": {
+      "character": "Lily"
+    },
+    "checks": {
+      "has:Lily": true,
+      "format_ok": false
+    },
+    "passed": false,
+    "stopped": true,
+    "words": 114,
+    "generated_tokens": 133,
+    "reason": "character: replicate greedy degeneration",
+    "model": "R2_budget500_s43_early_stop440",
+    "mode": "greedy",
+    "review_note": "Greedy repeats playing the game and play the game until the 4-gram guard fails, although EOS occurs."
+  },
+  {
+    "id": "character_fcf9a3926521",
+    "task": "character",
+    "sample": 0,
+    "prompt": "Write a short story for young children about a character named Lily.",
+    "response": "Once upon a time, there was a little girl named Lily. He played the game and play the swing. One day, Lily and the friend Lily. They all play the swing and the swing. Lily was so happy to play the swing and watch the ball. Lily and her friend play the swing together. Lily and play the swing again and play the swing together. All the friends and play the swing again. Lily and play the turn and play the swing. They all play the swing and slide and play the day they play the swing and swing. Lily and promised to play the swing again and play the swing again. From that day, they play the swing and the swing each other and play the fly.",
+    "constraints": {
+      "character": "Lily"
+    },
+    "checks": {
+      "has:Lily": true,
+      "format_ok": true
+    },
+    "passed": true,
+    "stopped": true,
+    "words": 128,
+    "generated_tokens": 174,
+    "reason": "character: same replicate prompt, sample zero",
+    "model": "R2_budget500_s43_early_stop440",
+    "mode": "sample",
+    "review_note": "Sampling changes local phrases enough to pass repetition guard and retains Lily, but boy/girl pronouns and play fragments remain poor."
+  },
+  {
+    "id": "avoid_6f6d13850821",
+    "task": "avoid",
+    "sample": 0,
+    "prompt": "Write a short story for young children that never uses the word \"wizard\".",
+    "response": "Once upon a time, there was a little boy named Tim. Tim was playing the game and play the game. He was playing the game and play the game. The game was playing the game and the game. Tim was playing the game and play the game. The game was playing the game and play the game. Tim was playing the game and play the game. The game was playing the game and play the game. Tim and the game, and play the game. The game was playing the game and play the game. Tim and the game and play the game. the game and play the game and play the game again.",
+    "constraints": {
+      "avoid": "wizard"
+    },
+    "checks": {
+      "avoids:wizard": true,
+      "format_ok": false
+    },
+    "passed": false,
+    "stopped": true,
+    "words": 113,
+    "generated_tokens": 135,
+    "reason": "avoid: replicate greedy degeneration",
+    "model": "R2_budget500_s43_early_stop440",
+    "mode": "greedy",
+    "review_note": "Greedy avoids wizard but repeats the game clauses; EOS occurs, showing that stopping does not prevent degeneration."
+  },
+  {
+    "id": "avoid_6f6d13850821",
+    "task": "avoid",
+    "sample": 0,
+    "prompt": "Write a short story for young children that never uses the word \"wizard\".",
+    "response": "Once upon a time, there was a boy named Mary. Mary was playing in the kitck because he lost his west. He wish and bunny, and play the catch. Suddenly, the stick started to go away. Mary was playing the day until Mary! As his walked and play the day, Mary and rake the west of honey. They all play the pick and west to play the game. Mary and play the taught in the shop and play the game. Mary was very excited and play the game and play the win in the next. Mary and play the time of friends and play the day for the best of the friends. Mary and play the honey had the best of the day and play the big stun.",
+    "constraints": {
+      "avoid": "wizard"
+    },
+    "checks": {
+      "avoids:wizard": true,
+      "format_ok": true
+    },
+    "passed": true,
+    "stopped": true,
+    "words": 128,
+    "generated_tokens": 178,
+    "reason": "avoid: same replicate prompt, sample zero",
+    "model": "R2_budget500_s43_early_stop440",
+    "mode": "sample",
+    "review_note": "Sampling avoids wizard and passes format, while kitck/west/taught fragments and unstable Mary references expose semantic quality not captured by the reward."
+  }
+]

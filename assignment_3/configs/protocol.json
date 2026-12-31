@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "planned_steps": 500,
+  "actual_steps": {
+    "42": 500,
+    "43": 440
+  },
+  "algorithm": "On-policy group-mean-centered, response-length-normalized policy gradient; one fresh-rollout update; no PPO clipping",
+  "runs": [
+    {
+      "seed": 42,
+      "config": "configs/R2_500_s42.json"
+    },
+    {
+      "seed": 43,
+      "config": "configs/R2_500_s43.json"
+    }
+  ],
+  "primary_model": "checkpoints/RL_B3_500_s42",
+  "replicate_model": "checkpoints/R2_budget500_s43_early_stop440",
+  "reward": "strict_stop",
+  "kl_coef": 0,
+  "entropy_coef": 0,
+  "train_top_k": 0,
+  "eval_top_k": 50,
+  "evaluation": {
+    "temperature_sample": 1,
+    "top_p": 1,
+    "samples_per_prompt": 4,
+    "max_new_tokens": 220,
+    "batch_size": 128,
+    "seed": 0
+  },
+  "endpoint_rule": "Seed 42 fixed at budget endpoint; seed 43 evaluated at its documented early-stop endpoint, never a best-step selection.",
+  "failure_rule": "Stop after two consecutive validations with format or EOS below 50%; preserve failure and actual exposure.",
+  "test_history": "This follow-up was specified after prior model evaluations were seen; holdout results are descriptive, not a pristine confirmatory test."
+}

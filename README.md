@@ -30,3 +30,14 @@ python assignment_1/scripts/load_model.py --cpu --max-new-tokens 30
 - [Code](assignment_2/code/)
 - [Final model and tokenizer](assignment_2/checkpoints/SFT_B3/)
 - [Test generations](assignment_2/results/test/)
+
+## Assignment 3 Submission
+
+**Verifiable Rewards and Repetition in a 1.4M-Parameter Story Model**
+
+- [Run instructions](assignment_3/README.md)
+- [PDF report](assignment_3/reports/assignment3_paper.pdf)
+- [Code](assignment_3/code/)
+- [Models and tokenizers](assignment_3/checkpoints/)
+- [Training logs](assignment_3/runs/)
+- [Test generations](assignment_3/results/budget500/test/)
