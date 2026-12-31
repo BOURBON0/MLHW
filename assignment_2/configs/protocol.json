@@ -1,0 +1,77 @@
+{
+  "bases": {
+    "B3": "../assignment_1/runs/B3_long_s42/final"
+  },
+  "common_training": {
+    "train": "data/sft_train.jsonl.xz",
+    "val": "data/sft_val.jsonl.xz",
+    "template": "course",
+    "batch_size": 64,
+    "micro_bs": 64,
+    "max_len": 512,
+    "warmup_frac": 0.03,
+    "weight_decay": 0.0,
+    "log_every": 20,
+    "eval_every": 200,
+    "seed": 42,
+    "max_steps": 0
+  },
+  "search": {
+    "S0": {
+      "lr": 0.0005,
+      "epochs": 1
+    },
+    "S1": {
+      "lr": 0.0001,
+      "epochs": 3
+    },
+    "S2": {
+      "lr": 0.0002,
+      "epochs": 3
+    },
+    "S3": {
+      "lr": 0.0005,
+      "epochs": 3
+    }
+  },
+  "selection": {
+    "dataset": "data/sft_val.jsonl.xz",
+    "expected_rows": 700,
+    "expected_per_task": 100,
+    "key": [
+      "max_passed_count",
+      "max_stopped_count",
+      "min_val_loss",
+      "min_trained_epoch",
+      "S0_before_S1_before_S2_before_S3"
+    ],
+    "candidates": "S0 final + epoch1/epoch2/final of S1-S3",
+    "test_used": false
+  },
+  "confirmation": {
+    "repeat_seed": 43,
+    "baseline": "B1",
+    "same_lr_horizon": true,
+    "same_selected_epoch": true,
+    "retune": false
+  },
+  "evaluation": {
+    "template": "course",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "n": 1,
+    "max_new_tokens": 220,
+    "batch_size": 128,
+    "seed": 0,
+    "cpu": false
+  },
+  "sampling": {
+    "temperature": 1.0,
+    "n": 4
+  },
+  "selected": {
+    "run": "S3",
+    "epoch": 3,
+    "checkpoint": "checkpoints/SFT_B3"
+  }
+}

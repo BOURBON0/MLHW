@@ -2,7 +2,7 @@
 
 **Shuai Fan — 2026490051**
 
-Coursework for Advanced Machine Learning. Each assignment is organized in its own directory; later assignments will be added alongside `assignment_1/`.
+Coursework for Advanced Machine Learning. Each assignment has its own directory.
 
 ## Assignment 1 Submission
 
@@ -20,3 +20,13 @@ Load the submitted model from the repository root:
 conda activate MLhw
 python assignment_1/scripts/load_model.py --cpu --max-new-tokens 30
 ```
+
+## Assignment 2 Submission
+
+**Instruction Following and Its Limits in a 1.4M-Parameter Language Model**
+
+- [Run instructions](assignment_2/README.md)
+- [PDF report](assignment_2/reports/assignment2_paper.pdf)
+- [Code](assignment_2/code/)
+- [Final model and tokenizer](assignment_2/checkpoints/SFT_B3/)
+- [Test generations](assignment_2/results/test/)
